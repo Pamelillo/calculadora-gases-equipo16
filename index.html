@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Leyes de los Gases</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <header class="text-center py-4 bg-primary text-white">
+            <h1><i class="fas fa-atom me-2"></i>Calculadora de Leyes de los Gases</h1>
+            <p class="mb-1">Calculadora científica para todas las leyes fundamentales de los gases</p>
+            <div class="team-signature">
+                <span class="signature-text">⚗️ Equipo 16 - Leyes de los Gases ⚗️</span>
+            </div>
+        </header>
+
+        <!-- Hamburger Menu Button -->
+        <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">
+            <div class="scientist-icon">🧪</div>
+            <span>Menú</span>
+        </button>
+
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>🔬 Laboratorio</h3>
+                <button class="close-btn" onclick="toggleSidebar()">×</button>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item active">
+                    <a href="#" data-target="ideal-gas" onclick="showTab('ideal-gas', this)">
+                        <div class="scientist-avatar">👨‍🔬</div>
+                        <span>Gases Ideales</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" data-target="boyle" onclick="showTab('boyle', this)">
+                        <div class="scientist-avatar">👩‍🔬</div>
+                        <span>Ley de Boyle</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" data-target="charles" onclick="showTab('charles', this)">
+                        <div class="scientist-avatar">🧑‍🔬</div>
+                        <span>Ley de Charles</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" data-target="gay-lussac" onclick="showTab('gay-lussac', this)">
+                        <div class="scientist-avatar">👨‍🔬</div>
+                        <span>Gay-Lussac</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" data-target="avogadro" onclick="showTab('avogadro', this)">
+                        <div class="scientist-avatar">👩‍🔬</div>
+                        <span>Avogadro</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" data-target="combined" onclick="showTab('combined', this)">
+                        <div class="scientist-avatar">🧑‍🔬</div>
+                        <span>Ley Combinada</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="vintage-ornament">⚗️ Ciencia Clásica ⚗️</div>
+                <div class="team-credit">
+                    <small>Creado por<br><strong>Equipo 16</strong></small>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Overlay for mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+        <!-- Tab content -->
+        <div class="main-content">
+        <div class="tab-content" id="gasLawTabsContent">
+            <!-- Ideal Gas Law -->
+            <div class="tab-pane fade show active" id="ideal-gas">
+                <div class="container mt-4">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-flask me-2"></i>Ley de los Gases Ideales</h3>
+                                    <p class="mb-0 text-muted">PV = nRT</p>
+                                </div>
+                                <div class="card-body">
+                                    <form id="idealGasForm">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Presión (P)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="ideal-pressure" step="any" placeholder="Ingrese presión">
+                                                        <select class="form-select" id="ideal-pressure-unit" style="max-width: 100px;">
+                                                            <option value="atm">atm</option>
+                                                            <option value="Pa">Pa</option>
+                                                            <option value="mmHg">mmHg</option>
+                                                            <option value="torr">torr</option>
+                                                            <option value="psi">psi</option>
+                                                            <option value="bar">bar</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Volumen (V)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="ideal-volume" step="any" placeholder="Ingrese volumen">
+                                                        <span class="input-group-text">L</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Cantidad de sustancia (n)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="ideal-moles" step="any" placeholder="Ingrese moles">
+                                                        <span class="input-group-text">mol</span>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Temperatura (T)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="ideal-temperature" step="any" placeholder="Ingrese temperatura">
+                                                        <span class="input-group-text">K</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <label class="form-label">Calcular:</label>
+                                                <div class="btn-group w-100" role="group">
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateIdealGas('pressure')">Presión</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateIdealGas('volume')">Volumen</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateIdealGas('moles')">Moles</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateIdealGas('temperature')">Temperatura</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-info-circle me-2"></i>Información</h5>
+                                </div>
+                                <div class="card-body">
+                                    <h6>Fórmula:</h6>
+                                    <p class="formula">PV = nRT</p>
+                                    <h6>Donde:</h6>
+                                    <ul class="list-unstyled">
+                                        <li><strong>P</strong> = Presión</li>
+                                        <li><strong>V</strong> = Volumen</li>
+                                        <li><strong>n</strong> = Cantidad de sustancia (moles)</li>
+                                        <li><strong>R</strong> = Constante universal de los gases</li>
+                                        <li><strong>T</strong> = Temperatura absoluta (K)</li>
+                                    </ul>
+                                    <h6>Constante R:</h6>
+                                    <p class="small">0.08206 L·atm/(mol·K)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boyle's Law -->
+            <div class="tab-pane fade" id="boyle">
+                <div class="container mt-4">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-compress-arrows-alt me-2"></i>Ley de Boyle</h3>
+                                    <p class="mb-0 text-muted">P₁V₁ = P₂V₂</p>
+                                </div>
+                                <div class="card-body">
+                                    <form id="boyleForm">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <h5>Estado Inicial</h5>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Presión inicial (P₁)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="boyle-p1" step="any" placeholder="Presión inicial">
+                                                        <select class="form-select" id="boyle-p1-unit" style="max-width: 100px;">
+                                                            <option value="atm">atm</option>
+                                                            <option value="Pa">Pa</option>
+                                                            <option value="mmHg">mmHg</option>
+                                                            <option value="torr">torr</option>
+                                                            <option value="psi">psi</option>
+                                                            <option value="bar">bar</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Volumen inicial (V₁)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="boyle-v1" step="any" placeholder="Volumen inicial">
+                                                        <span class="input-group-text">L</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h5>Estado Final</h5>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Presión final (P₂)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="boyle-p2" step="any" placeholder="Presión final">
+                                                        <select class="form-select" id="boyle-p2-unit" style="max-width: 100px;">
+                                                            <option value="atm">atm</option>
+                                                            <option value="Pa">Pa</option>
+                                                            <option value="mmHg">mmHg</option>
+                                                            <option value="torr">torr</option>
+                                                            <option value="psi">psi</option>
+                                                            <option value="bar">bar</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Volumen final (V₂)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="boyle-v2" step="any" placeholder="Volumen final">
+                                                        <span class="input-group-text">L</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <label class="form-label">Calcular:</label>
+                                                <div class="btn-group w-100" role="group">
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateBoyle('p1')">P₁</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateBoyle('v1')">V₁</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateBoyle('p2')">P₂</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateBoyle('v2')">V₂</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-info-circle me-2"></i>Información</h5>
+                                </div>
+                                <div class="card-body">
+                                    <h6>Fórmula:</h6>
+                                    <p class="formula">P₁V₁ = P₂V₂</p>
+                                    <h6>Descripción:</h6>
+                                    <p>A temperatura constante, el volumen de una cantidad fija de gas es inversamente proporcional a su presión.</p>
+                                    <h6>Condiciones:</h6>
+                                    <ul class="list-unstyled">
+                                        <li>• Temperatura constante</li>
+                                        <li>• Cantidad de gas constante</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charles's Law -->
+            <div class="tab-pane fade" id="charles">
+                <div class="container mt-4">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-thermometer-half me-2"></i>Ley de Charles</h3>
+                                    <p class="mb-0 text-muted">V₁/T₁ = V₂/T₂</p>
+                                </div>
+                                <div class="card-body">
+                                    <form id="charlesForm">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <h5>Estado Inicial</h5>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Volumen inicial (V₁)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="charles-v1" step="any" placeholder="Volumen inicial">
+                                                        <span class="input-group-text">L</span>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Temperatura inicial (T₁)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="charles-t1" step="any" placeholder="Temperatura inicial">
+                                                        <span class="input-group-text">K</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h5>Estado Final</h5>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Volumen final (V₂)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="charles-v2" step="any" placeholder="Volumen final">
+                                                        <span class="input-group-text">L</span>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Temperatura final (T₂)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="charles-t2" step="any" placeholder="Temperatura final">
+                                                        <span class="input-group-text">K</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <label class="form-label">Calcular:</label>
+                                                <div class="btn-group w-100" role="group">
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateCharles('v1')">V₁</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateCharles('t1')">T₁</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateCharles('v2')">V₂</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateCharles('t2')">T₂</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-info-circle me-2"></i>Información</h5>
+                                </div>
+                                <div class="card-body">
+                                    <h6>Fórmula:</h6>
+                                    <p class="formula">V₁/T₁ = V₂/T₂</p>
+                                    <h6>Descripción:</h6>
+                                    <p>A presión constante, el volumen de una cantidad fija de gas es directamente proporcional a su temperatura absoluta.</p>
+                                    <h6>Condiciones:</h6>
+                                    <ul class="list-unstyled">
+                                        <li>• Presión constante</li>
+                                        <li>• Cantidad de gas constante</li>
+                                        <li>• Temperatura en Kelvin</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gay-Lussac's Law -->
+            <div class="tab-pane fade" id="gay-lussac">
+                <div class="container mt-4">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-fire me-2"></i>Ley de Gay-Lussac</h3>
+                                    <p class="mb-0 text-muted">P₁/T₁ = P₂/T₂</p>
+                                </div>
+                                <div class="card-body">
+                                    <form id="gayLussacForm">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <h5>Estado Inicial</h5>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Presión inicial (P₁)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="gay-p1" step="any" placeholder="Presión inicial">
+                                                        <select class="form-select" id="gay-p1-unit" style="max-width: 100px;">
+                                                            <option value="atm">atm</option>
+                                                            <option value="Pa">Pa</option>
+                                                            <option value="mmHg">mmHg</option>
+                                                            <option value="torr">torr</option>
+                                                            <option value="psi">psi</option>
+                                                            <option value="bar">bar</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Temperatura inicial (T₁)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="gay-t1" step="any" placeholder="Temperatura inicial">
+                                                        <span class="input-group-text">K</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h5>Estado Final</h5>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Presión final (P₂)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="gay-p2" step="any" placeholder="Presión final">
+                                                        <select class="form-select" id="gay-p2-unit" style="max-width: 100px;">
+                                                            <option value="atm">atm</option>
+                                                            <option value="Pa">Pa</option>
+                                                            <option value="mmHg">mmHg</option>
+                                                            <option value="torr">torr</option>
+                                                            <option value="psi">psi</option>
+                                                            <option value="bar">bar</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Temperatura final (T₂)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="gay-t2" step="any" placeholder="Temperatura final">
+                                                        <span class="input-group-text">K</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <label class="form-label">Calcular:</label>
+                                                <div class="btn-group w-100" role="group">
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateGayLussac('p1')">P₁</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateGayLussac('t1')">T₁</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateGayLussac('p2')">P₂</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateGayLussac('t2')">T₂</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-info-circle me-2"></i>Información</h5>
+                                </div>
+                                <div class="card-body">
+                                    <h6>Fórmula:</h6>
+                                    <p class="formula">P₁/T₁ = P₂/T₂</p>
+                                    <h6>Descripción:</h6>
+                                    <p>A volumen constante, la presión de una cantidad fija de gas es directamente proporcional a su temperatura absoluta.</p>
+                                    <h6>Condiciones:</h6>
+                                    <ul class="list-unstyled">
+                                        <li>• Volumen constante</li>
+                                        <li>• Cantidad de gas constante</li>
+                                        <li>• Temperatura en Kelvin</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avogadro's Law -->
+            <div class="tab-pane fade" id="avogadro">
+                <div class="container mt-4">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-cubes me-2"></i>Ley de Avogadro</h3>
+                                    <p class="mb-0 text-muted">V₁/n₁ = V₂/n₂</p>
+                                </div>
+                                <div class="card-body">
+                                    <form id="avogadroForm">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <h5>Estado Inicial</h5>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Volumen inicial (V₁)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="avogadro-v1" step="any" placeholder="Volumen inicial">
+                                                        <span class="input-group-text">L</span>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Cantidad inicial (n₁)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="avogadro-n1" step="any" placeholder="Moles iniciales">
+                                                        <span class="input-group-text">mol</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h5>Estado Final</h5>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Volumen final (V₂)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="avogadro-v2" step="any" placeholder="Volumen final">
+                                                        <span class="input-group-text">L</span>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Cantidad final (n₂)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="avogadro-n2" step="any" placeholder="Moles finales">
+                                                        <span class="input-group-text">mol</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <label class="form-label">Calcular:</label>
+                                                <div class="btn-group w-100" role="group">
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateAvogadro('v1')">V₁</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateAvogadro('n1')">n₁</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateAvogadro('v2')">V₂</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateAvogadro('n2')">n₂</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-info-circle me-2"></i>Información</h5>
+                                </div>
+                                <div class="card-body">
+                                    <h6>Fórmula:</h6>
+                                    <p class="formula">V₁/n₁ = V₂/n₂</p>
+                                    <h6>Descripción:</h6>
+                                    <p>A temperatura y presión constantes, el volumen de un gas es directamente proporcional a la cantidad de sustancia.</p>
+                                    <h6>Condiciones:</h6>
+                                    <ul class="list-unstyled">
+                                        <li>• Temperatura constante</li>
+                                        <li>• Presión constante</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Combined Gas Law -->
+            <div class="tab-pane fade" id="combined">
+                <div class="container mt-4">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-sync-alt me-2"></i>Ley Combinada de los Gases</h3>
+                                    <p class="mb-0 text-muted">(P₁V₁)/T₁ = (P₂V₂)/T₂</p>
+                                </div>
+                                <div class="card-body">
+                                    <form id="combinedForm">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <h5>Estado Inicial</h5>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Presión inicial (P₁)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="combined-p1" step="any" placeholder="Presión inicial">
+                                                        <select class="form-select" id="combined-p1-unit" style="max-width: 100px;">
+                                                            <option value="atm">atm</option>
+                                                            <option value="Pa">Pa</option>
+                                                            <option value="mmHg">mmHg</option>
+                                                            <option value="torr">torr</option>
+                                                            <option value="psi">psi</option>
+                                                            <option value="bar">bar</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Volumen inicial (V₁)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="combined-v1" step="any" placeholder="Volumen inicial">
+                                                        <span class="input-group-text">L</span>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Temperatura inicial (T₁)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="combined-t1" step="any" placeholder="Temperatura inicial">
+                                                        <span class="input-group-text">K</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h5>Estado Final</h5>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Presión final (P₂)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="combined-p2" step="any" placeholder="Presión final">
+                                                        <select class="form-select" id="combined-p2-unit" style="max-width: 100px;">
+                                                            <option value="atm">atm</option>
+                                                            <option value="Pa">Pa</option>
+                                                            <option value="mmHg">mmHg</option>
+                                                            <option value="torr">torr</option>
+                                                            <option value="psi">psi</option>
+                                                            <option value="bar">bar</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Volumen final (V₂)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="combined-v2" step="any" placeholder="Volumen final">
+                                                        <span class="input-group-text">L</span>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Temperatura final (T₂)</label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="combined-t2" step="any" placeholder="Temperatura final">
+                                                        <span class="input-group-text">K</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <label class="form-label">Calcular:</label>
+                                                <div class="btn-group w-100" role="group">
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateCombined('p1')">P₁</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateCombined('v1')">V₁</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateCombined('t1')">T₁</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateCombined('p2')">P₂</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateCombined('v2')">V₂</button>
+                                                    <button type="button" class="btn btn-outline-primary" onclick="calculateCombined('t2')">T₂</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-info-circle me-2"></i>Información</h5>
+                                </div>
+                                <div class="card-body">
+                                    <h6>Fórmula:</h6>
+                                    <p class="formula">(P₁V₁)/T₁ = (P₂V₂)/T₂</p>
+                                    <h6>Descripción:</h6>
+                                    <p>Combina las leyes de Boyle, Charles y Gay-Lussac para una cantidad fija de gas.</p>
+                                    <h6>Condiciones:</h6>
+                                    <ul class="list-unstyled">
+                                        <li>• Cantidad de gas constante</li>
+                                        <li>• Temperatura en Kelvin</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results section -->
+        <div class="container mt-4">
+            <div class="card" id="resultsCard" style="display: none;">
+                <div class="card-header">
+                    <h5><i class="fas fa-calculator me-2"></i>Resultados</h5>
+                </div>
+                <div class="card-body">
+                    <div id="calculationSteps"></div>
+                    <div id="finalResult"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Unit conversion reference -->
+        <div class="container mt-4 mb-5">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-exchange-alt me-2"></i>Tabla de Conversión de Unidades de Presión</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Unidad</th>
+                                    <th>Símbolo</th>
+                                    <th>Equivalencia en atm</th>
+                                    <th>Equivalencia en Pa</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Atmósfera</td>
+                                    <td>atm</td>
+                                    <td>1.0000</td>
+                                    <td>101,325</td>
+                                </tr>
+                                <tr>
+                                    <td>Pascal</td>
+                                    <td>Pa</td>
+                                    <td>9.869 × 10⁻⁶</td>
+                                    <td>1.0000</td>
+                                </tr>
+                                <tr>
+                                    <td>Milímetros de mercurio</td>
+                                    <td>mmHg</td>
+                                    <td>0.001316</td>
+                                    <td>133.32</td>
+                                </tr>
+                                <tr>
+                                    <td>Torr</td>
+                                    <td>torr</td>
+                                    <td>0.001316</td>
+                                    <td>133.32</td>
+                                </tr>
+                                <tr>
+                                    <td>Libras por pulgada cuadrada</td>
+                                    <td>psi</td>
+                                    <td>0.06805</td>
+                                    <td>6,895</td>
+                                </tr>
+                                <tr>
+                                    <td>Bar</td>
+                                    <td>bar</td>
+                                    <td>0.9869</td>
+                                    <td>100,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        </div>
+
+        <!-- Results Card -->
+        <div class="container mt-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card" id="resultsCard" style="display: none;">
+                        <div class="card-header">
+                            <h5><i class="fas fa-calculator me-2"></i>Resultados del Cálculo</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="calculationSteps"></div>
+                            <div id="finalResult"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer mt-5">
+            <div class="container text-center">
+                <div class="footer-content">
+                    <div class="footer-signature">
+                        <span class="footer-team">🧪 Equipo 16 - Leyes de los Gases 🧪</span>
+                        <p class="footer-description">Calculadora científica desarrollada con dedicación</p>
+                        <div class="scientist-quote">
+                            <em>"La ciencia es una forma de pensar mucho más que un cuerpo de conocimientos"</em>
+                            <small class="quote-author">- Carl Sagan</small>
+                        </div>
+                    </div>
+                    <div class="footer-ornament">
+                        <span>⚛️ • ⚗️ • 🔬 • 📊 • 🧬</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
